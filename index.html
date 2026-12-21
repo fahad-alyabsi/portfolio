@@ -288,6 +288,40 @@
       <span class="fa-solid fa-arrow-up" aria-hidden="true"></span>
     </a>
 
+    <div class="dots" aria-label="Page sections">
+      <a href="#intro"><span>Home</span></a>
+      <a href="#about"><span>About</span></a>
+      <a href="#projects"><span>Projects</span></a>
+      <a href="#certificates"><span>Certificates</span></a>
+      <a href="#contact-me"><span>Contact</span></a>
+    </div>
+
+    <script>
+      const dots = [...document.querySelectorAll(".dots a")];
+      const sections = dots.map((d) =>
+        document.querySelector(d.getAttribute("href")),
+      );
+
+      const updateDots = () => {
+        let current = 0;
+        sections.forEach((s, i) => {
+          if (s.getBoundingClientRect().top <= window.innerHeight * 0.4)
+            current = i;
+        });
+        if (
+          window.innerHeight + window.scrollY >=
+          document.body.scrollHeight - 2
+        ) {
+          current = sections.length - 1;
+        }
+        dots.forEach((d, i) => d.classList.toggle("active", i === current));
+      };
+
+      window.addEventListener("scroll", updateDots, { passive: true });
+      window.addEventListener("resize", updateDots);
+      updateDots();
+    </script>
+
     <script>
       const toTop = document.querySelector(".to-top");
       const toggle = () => toTop.classList.toggle("show", window.scrollY > 400);
