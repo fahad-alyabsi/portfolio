@@ -31,6 +31,7 @@
           </li>
           <li><a href="#about">About</a></li>
           <li><a href="#projects">Projects</a></li>
+          <li><a href="#certificates">Certificates</a></li>
           <li><a href="#contact-me">Contact</a></li>
           <li>
             <a
@@ -131,6 +132,12 @@
               rel="noopener"
               >View code</a
             >
+            <a
+              href="https://fahad-alyabsi.github.io/med_appt/"
+              target="_blank"
+              rel="noopener"
+              >Live demo</a
+            >
           </div>
         </article>
 
@@ -150,6 +157,12 @@
               rel="noopener"
               >View code</a
             >
+            <a
+              href="https://fahad-alyabsi.github.io/paradise-nursery/"
+              target="_blank"
+              rel="noopener"
+              >Live demo</a
+            >
           </div>
         </article>
 
@@ -168,6 +181,63 @@
               target="_blank"
               rel="noopener"
               >View code</a
+            >
+            <a
+              href="https://fahad-alyabsi.github.io/nova-crm/"
+              target="_blank"
+              rel="noopener"
+              >Live demo</a
+            >
+          </div>
+        </article>
+      </section>
+      <section id="certificates">
+        <h2>Certificates</h2>
+
+        <article>
+          <img src="images/angular-cert.png" alt="Angular certificate" />
+          <div class="info">
+            <p class="label">Udemy</p>
+            <h3>Angular - The Complete Guide</h3>
+            <a
+              href="https://www.udemy.com/certificate/UC-9ab6dfde-9632-4a57-859a-36ada791c427"
+              target="_blank"
+              rel="noopener"
+              >View certificate</a
+            >
+          </div>
+        </article>
+
+        <article>
+          <img
+            src="images/ibm-cert.png"
+            alt="IBM Front-End Developer certificate"
+          />
+          <div class="info">
+            <p class="label">Coursera · 11 courses</p>
+            <h3>IBM Front-End Developer</h3>
+            <a
+              href="https://www.coursera.org/account/accomplishments/professional-cert/certificate/3INXLCJWQDW8"
+              target="_blank"
+              rel="noopener"
+              >View certificate</a
+            >
+          </div>
+        </article>
+
+        <article>
+          <img
+            src="images/csm-cert.png"
+            alt="Certified ScrumMaster certificate"
+          />
+          <div class="info">
+            <p class="label">Scrum Alliance</p>
+            <h3>Certified ScrumMaster (CSM)</h3>
+            <a
+              href="https://www.scrumalliance.org/members/1859253"
+              target="_blank"
+              rel="noopener"
+              >View profile</a
             >
           </div>
         </article>
@@ -214,5 +284,15 @@
       </div>
       <p>© 2026 Fahad Alyabsi. All rights reserved.</p>
     </footer>
+    <a href="#" class="to-top" aria-label="Back to top">
+      <span class="fa-solid fa-arrow-up" aria-hidden="true"></span>
+    </a>
+
+    <script>
+      const toTop = document.querySelector(".to-top");
+      const toggle = () => toTop.classList.toggle("show", window.scrollY > 400);
+      window.addEventListener("scroll", toggle, { passive: true });
+      toggle();
+    </script>
   </body>
 </html>
