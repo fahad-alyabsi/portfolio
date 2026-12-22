@@ -3,105 +3,578 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fahad Alyabsi | Front-End Developer</title>
     <meta
       name="description"
-      content="Fahad Alyabsi, Front-End Developer in Riyadh specialized in Angular and TypeScript."
+      content="Fahad Alyabsi, Front-End Developer in Riyadh building accessible Angular interfaces for Saudi government services."
     />
-    <title>Fahad Alyabsi | Frontend Developer</title>
+    <link rel="icon" type="image/png" href="images/favicon.png" />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Oxygen:wght@400;700&family=Oxygen+Mono&display=swap"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Sora:wght@400;600;700&display=swap"
     />
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
     />
-    <link rel="stylesheet" href="style.css" />
-    <link rel="icon" type="image/png" href="images/favicon.png?v=3" />
+    <style>
+      :root {
+        --bg: #f5f6f8;
+        --surface: #fff;
+        --ink: #0e1620;
+        --muted: #53606e;
+        --line: #dde2e8;
+        --accent: #0f766e;
+        --warm: #b45309;
+        --sans: "Sora", system-ui, sans-serif;
+        --mono: "JetBrains Mono", ui-monospace, monospace;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --bg: #0b0f14;
+          --surface: #121922;
+          --ink: #e8eef4;
+          --muted: #93a3b5;
+          --line: #233041;
+          --accent: #5eead4;
+          --warm: #fbbf24;
+          color-scheme: dark;
+        }
+      }
+      :root[data-theme="dark"] {
+        --bg: #0b0f14;
+        --surface: #121922;
+        --ink: #e8eef4;
+        --muted: #93a3b5;
+        --line: #233041;
+        --accent: #5eead4;
+        --warm: #fbbf24;
+        color-scheme: dark;
+      }
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 5rem;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font: 1rem/1.7 var(--sans);
+      }
+      a {
+        color: var(--accent);
+      }
+      h1,
+      h2,
+      h3 {
+        margin: 0;
+        line-height: 1.2;
+      }
+      .wrap {
+        max-width: 62rem;
+        margin: 0 auto;
+        padding: 1rem 1.25rem;
+      }
+      section {
+        padding: 4.5rem 0;
+      }
+      .eyebrow {
+        font: 600 0.8rem var(--mono);
+        color: var(--accent);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        margin: 0 0 0.75rem;
+      }
+      h2 {
+        font-size: clamp(1.6rem, 4vw, 2.2rem);
+        margin-bottom: 2rem;
+      }
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: color-mix(in srgb, var(--bg) 85%, transparent);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--line);
+      }
+      nav {
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+        height: 4rem;
+      }
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        font-weight: 700;
+        color: var(--ink);
+        text-decoration: none;
+        margin-right: auto;
+      }
+      .logo img {
+        border-radius: 6px;
+      }
+      nav .logo img {
+        vertical-align: middle;
+        border-radius: 6px;
+      }
+      nav .links {
+        display: flex;
+        gap: 1.25rem;
+        font: 0.8rem var(--mono);
+      }
+      nav .links a {
+        color: var(--muted);
+        text-decoration: none;
+        padding: 0.25rem 0;
+        border-bottom: 2px solid transparent;
+      }
+      nav .links a:hover,
+      nav .links a.on {
+        color: var(--ink);
+        border-color: var(--accent);
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.6rem 1.1rem;
+        border-radius: 8px;
+        border: 1px solid var(--accent);
+        background: var(--accent);
+        color: var(--bg);
+        font: 600 0.85rem var(--sans);
+        text-decoration: none;
+        cursor: pointer;
+        transition:
+          transform 0.2s,
+          opacity 0.2s;
+      }
+      .btn:hover {
+        transform: translateY(-2px);
+        opacity: 0.9;
+      }
+      .btn:active {
+        transform: translateY(1px);
+      }
+      .btn.ghost {
+        background: transparent;
+        color: var(--ink);
+        border-color: var(--line);
+      }
+      .btn.ghost:hover {
+        border-color: var(--accent);
+      }
+      .icon {
+        width: 2.4rem;
+        height: 2.4rem;
+        padding: 0;
+        justify-content: center;
+        background: transparent;
+        color: var(--ink);
+        border-color: var(--line);
+      }
+      :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
+      }
+      #hero {
+        padding-top: 5rem;
+      }
+      #hero h1 {
+        font-size: clamp(2.3rem, 6.5vw, 4.2rem);
+        letter-spacing: -0.02em;
+        max-width: 18ch;
+      }
+      #hero h1 em {
+        font-style: normal;
+        color: var(--accent);
+      }
+      .lead {
+        max-width: 40rem;
+        color: var(--muted);
+        font-size: 1.1rem;
+        margin: 1.5rem 0 2rem;
+      }
+      .cta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+      }
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+        gap: 1rem;
+        margin-top: 3.5rem;
+      }
+      .stat {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 1.25rem;
+      }
+      .stat strong {
+        display: block;
+        font-size: 2rem;
+        color: var(--accent);
+        line-height: 1.1;
+      }
+      .stat span {
+        display: block;
+        margin-top: 0.5rem;
+        font-size: 0.85rem;
+        color: var(--muted);
+      }
+      .job {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 1.75rem;
+      }
+      .job header {
+        position: static;
+        background: none;
+        border: 0;
+        backdrop-filter: none;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 0.5rem;
+        margin-bottom: 1rem;
+      }
+      .job h3 {
+        font-size: 1.2rem;
+      }
+      .job .meta {
+        font: 0.8rem var(--mono);
+        color: var(--muted);
+      }
+      .job ul {
+        margin: 0;
+        padding-left: 1.2rem;
+      }
+      .job li {
+        margin-bottom: 0.6rem;
+      }
+      .job li::marker {
+        color: var(--accent);
+      }
+      .grid {
+        display: grid;
+        gap: 1.25rem;
+        grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+      }
+      .card {
+        display: flex;
+        flex-direction: column;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        overflow: hidden;
+        transition:
+          transform 0.25s,
+          border-color 0.25s;
+      }
+      .card:hover {
+        transform: translateY(-4px);
+        border-color: var(--accent);
+      }
+      .card img {
+        width: 100%;
+        aspect-ratio: 16/10;
+        object-fit: cover;
+        object-position: top;
+        border-bottom: 1px solid var(--line);
+      }
+      .card .body {
+        display: flex;
+        flex-direction: column;
+        gap: 0.6rem;
+        padding: 1.25rem;
+        flex: 1;
+      }
+      .card.feature {
+        grid-column: 1/-1;
+      }
+      @media (min-width: 760px) {
+        .card.feature {
+          flex-direction: row;
+        }
+        .card.feature img {
+          width: 55%;
+          aspect-ratio: auto;
+          border: 0;
+          border-right: 1px solid var(--line);
+        }
+        .card.feature .body {
+          padding: 2rem;
+          justify-content: center;
+        }
+      }
+      .tag {
+        font: 0.72rem var(--mono);
+        color: var(--warm);
+      }
+      .card h3 {
+        font-size: 1.15rem;
+      }
+      .card p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+      .stack {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+        margin-top: auto;
+      }
+      .stack span {
+        font: 0.72rem var(--mono);
+        padding: 0.15rem 0.55rem;
+        border: 1px solid var(--line);
+        border-radius: 99px;
+        color: var(--muted);
+      }
+      .links2 {
+        display: flex;
+        gap: 1.25rem;
+        font-size: 0.9rem;
+        font-weight: 600;
+      }
+      .certs {
+        display: grid;
+        gap: 1rem;
+        grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+      }
+      .cert {
+        display: flex;
+        gap: 1rem;
+        align-items: flex-start;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 1.25rem;
+        text-decoration: none;
+        color: var(--ink);
+        transition: border-color 0.2s;
+      }
+      .cert:hover {
+        border-color: var(--accent);
+      }
+      .cert i {
+        color: var(--warm);
+        font-size: 1.4rem;
+        margin-top: 0.2rem;
+      }
+      .cert small {
+        display: block;
+        color: var(--muted);
+        font-size: 0.8rem;
+      }
+      #contact {
+        text-align: center;
+      }
+      #contact h2 {
+        margin-bottom: 1rem;
+      }
+      #contact .cta {
+        justify-content: center;
+        margin-top: 2rem;
+      }
+      footer {
+        border-top: 1px solid var(--line);
+        padding: 2rem 0;
+        text-align: center;
+        color: var(--muted);
+        font-size: 0.85rem;
+      }
+      .reveal {
+        opacity: 0;
+        transform: translateY(18px);
+        transition:
+          opacity 0.6s,
+          transform 0.6s;
+      }
+      .reveal.in {
+        opacity: 1;
+        transform: none;
+      }
+      .dots {
+        position: fixed;
+        top: 50%;
+        right: 1.25rem;
+        z-index: 15;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 1rem;
+        transform: translateY(-50%);
+      }
+      .dots a {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        color: var(--ink);
+        text-decoration: none;
+        font: 0.75rem var(--mono);
+      }
+      .dots a::after {
+        content: "";
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--ink);
+        opacity: 0.35;
+        transition:
+          opacity 0.2s,
+          transform 0.2s;
+      }
+      .dots span {
+        opacity: 0;
+        transition: opacity 0.2s;
+      }
+      .dots a.active span,
+      .dots a:hover span,
+      .dots a:focus-visible span {
+        opacity: 1;
+      }
+      .dots a.active::after,
+      .dots a:hover::after {
+        opacity: 1;
+        transform: scale(1.4);
+      }
+      .to-top {
+        position: fixed;
+        right: 1.25rem;
+        bottom: 1.25rem;
+        z-index: 15;
+        display: grid;
+        place-items: center;
+        width: 2.8rem;
+        height: 2.8rem;
+        border-radius: 50%;
+        background: var(--accent);
+        color: var(--bg);
+        text-decoration: none;
+        opacity: 0;
+        visibility: hidden;
+        transition:
+          opacity 0.2s,
+          visibility 0.2s,
+          transform 0.2s;
+      }
+      .to-top.show {
+        opacity: 1;
+        visibility: visible;
+      }
+      .to-top:hover {
+        transform: translateY(-3px);
+      }
+      .to-top:active {
+        transform: scale(0.95);
+      }
+      @media (max-width: 900px) {
+        .dots {
+          display: none;
+        }
+      }
+      @media (max-width: 700px) {
+        nav .links {
+          display: none;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        * {
+          transition: none !important;
+        }
+        .reveal {
+          opacity: 1;
+          transform: none;
+        }
+      }
+    </style>
   </head>
   <body>
     <header>
-      <nav>
-        <ul>
-          <li class="logo">
-            <a href="#intro"
-              ><span class="fa-solid fa-microchip" aria-hidden="true"></span>
-              Fahad Alyabsi</a
-            >
-          </li>
-          <li><a href="#about">About</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#experience">Experience</a></li>
-          <li><a href="#certificates">Certificates</a></li>
-          <li><a href="#contact-me">Contact</a></li>
-          <li>
-            <a
-              href="https://www.linkedin.com/in/fahad-alyabsi/"
-              target="_blank"
-              rel="noopener"
-              aria-label="LinkedIn"
-            >
-              <span class="fa-brands fa-linkedin" aria-hidden="true"></span>
-            </a>
-          </li>
-          <li>
-            <a
-              href="https://github.com/fahad-alyabsi"
-              target="_blank"
-              rel="noopener"
-              aria-label="GitHub"
-            >
-              <span
-                class="fa-brands fa-square-github"
-                aria-hidden="true"
-              ></span>
-            </a>
-          </li>
-          <li>
-            <a href="tel:+966562639133" aria-label="Call me">
-              <span class="fa-solid fa-phone" aria-hidden="true"></span>
-            </a>
-          </li>
-          <li>
-            <a href="resume.pdf" class="button" target="_blank">Resume</a>
-          </li>
-        </ul>
+      <nav class="wrap">
+        <a href="#hero" class="logo"
+          ><img src="images/favicon.png" alt="" width="28" height="28" /> Fahad
+          Alyabsi</a
+        >
+        <div class="links">
+          <a href="#experience">Experience</a>
+          <a href="#projects">Projects</a>
+          <a href="#certificates">Certificates</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <button class="btn icon" id="theme" aria-label="Toggle theme">
+          <i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i>
+        </button>
+        <a class="btn" href="resume.pdf" target="_blank" rel="noopener"
+          >Resume</a
+        >
       </nav>
     </header>
 
     <main>
-      <section id="intro">
-        <p>Hi, my name is</p>
-        <h1>Fahad Alyabsi</h1>
-        <h2>
-          I build accessible Angular interfaces for Saudi government services.
-        </h2>
+      <section id="hero" class="wrap">
+        <p class="eyebrow">Front-End Developer · Riyadh</p>
+        <h1>
+          I build accessible <em>Angular</em> interfaces for Saudi government
+          services.
+        </h1>
+        <p class="lead">
+          I'm a Front-End Developer at Upsource by Solutions, building reusable
+          components that follow the Digital Government Authority (DGA) design
+          system, and mentoring the developers who join our team.
+        </p>
+        <div class="cta">
+          <a class="btn" href="#projects">View projects</a>
+          <a class="btn ghost" href="mailto:fahad.yabsi@gmail.com"
+            ><i class="fa-solid fa-envelope" aria-hidden="true"></i> Email me</a
+          >
+        </div>
+        <div class="stats">
+          <div class="stat reveal">
+            <strong>97%</strong
+            ><span
+              >Highest product rating in the shared performance metrics,
+              2025</span
+            >
+          </div>
+          <div class="stat reveal">
+            <strong>2</strong
+            ><span>Services integrated into the Tawakkalna super app</span>
+          </div>
+          <div class="stat reveal">
+            <strong>DGA</strong
+            ><span>Design system followed in every reusable component</span>
+          </div>
+          <div class="stat reveal">
+            <strong>CSM</strong
+            ><span>Certified ScrumMaster working in an Agile team</span>
+          </div>
+        </div>
       </section>
 
-      <section id="about">
-        <h2>About me</h2>
-        <p>
-          I'm a Front-End Developer at Upsource by Solutions, specializing in
-          Angular, TypeScript and JavaScript. I build reusable UI components
-          following the Digital Government Authority (DGA) design system, and
-          work in an Agile Scrum team.
-        </p>
-        <p>
-          I have also built learning projects with React. You can find me on
-          <a
-            href="https://www.linkedin.com/in/fahad-alyabsi/"
-            target="_blank"
-            rel="noopener"
-            >LinkedIn</a
-          >.
-        </p>
-      </section>
-      <section id="experience">
-        <h2>Experience</h2>
-
-        <article class="job">
-          <h3>Front-End Developer · Upsource by Solutions</h3>
-          <p class="label">01/2025 – Present · Riyadh</p>
+      <section id="experience" class="wrap">
+        <p class="eyebrow">Experience</p>
+        <h2>Where I've worked</h2>
+        <article class="job reveal">
+          <header>
+            <h3>Front-End Developer · Upsource by Solutions</h3>
+            <span class="meta">01/2025 – Present · Riyadh</span>
+          </header>
           <ul>
             <li>
               Achieved the highest product rating (97%) in the shared
@@ -117,8 +590,7 @@
             </li>
             <li>
               Developed reusable Angular and TypeScript components aligned with
-              the Digital Government Authority (DGA) design system, shared
-              across pages and features.
+              the DGA design system, shared across pages and features.
             </li>
             <li>
               Built responsive, accessible interfaces and integrated them with
@@ -126,244 +598,255 @@
             </li>
             <li>
               Worked in an Agile Scrum team, reviewing pull requests and
-              contributing to sprint planning and retrospectives as a Certified
-              ScrumMaster.
+              contributing to sprint planning and retrospectives.
             </li>
           </ul>
         </article>
       </section>
-      <section id="projects">
-        <h2>Projects I'm proud of</h2>
 
-        <article>
-          <img src="images/etimad.png" alt="Etimad Portal screenshot" />
-          <div class="info">
-            <p class="label">Latest project</p>
-            <h3>Etimad Portal</h3>
-            <p class="desc">
-              The Saudi Ministry of Finance platform for government tenders,
-              procurement and financial services.
-            </p>
-            <a href="https://portal.etimad.sa/" target="_blank" rel="noopener"
-              >Visit portal</a
-            >
-          </div>
-        </article>
-
-        <article>
-          <img
-            src="images/medical.png"
-            alt="Medical Appointment Booking screenshot"
-          />
-          <div class="info">
-            <p class="label">Healthcare app</p>
-            <h3>Medical Appointment Booking</h3>
-            <p class="desc">
-              Search and filter doctors, book or cancel appointments, and manage
-              patient profiles and reviews.
-            </p>
-            <p class="tech">React · Vite · React Router · CSS</p>
-            <a
-              href="https://github.com/fahad-alyabsi/med_appt"
-              target="_blank"
-              rel="noopener"
-              >View code</a
-            >
-            <a
-              href="https://fahad-alyabsi.github.io/med_appt/"
-              target="_blank"
-              rel="noopener"
-              >Live demo</a
-            >
-          </div>
-        </article>
-
-        <article>
-          <img src="images/nursery.png" alt="Paradise Nursery screenshot" />
-          <div class="info">
-            <p class="label">Online store</p>
-            <h3>Paradise Nursery</h3>
-            <p class="desc">
-              A plant shop with 18 houseplants, three categories and a cart with
-              automatic totals.
-            </p>
-            <p class="tech">React · Redux Toolkit · React Router · Vite</p>
-            <a
-              href="https://github.com/fahad-alyabsi/paradise-nursery"
-              target="_blank"
-              rel="noopener"
-              >View code</a
-            >
-            <a
-              href="https://fahad-alyabsi.github.io/paradise-nursery/"
-              target="_blank"
-              rel="noopener"
-              >Live demo</a
-            >
-          </div>
-        </article>
-
-        <article>
-          <img src="images/nova.png" alt="Nova CRM screenshot" />
-          <div class="info">
-            <p class="label">Team tool</p>
-            <h3>Nova CRM</h3>
-            <p class="desc">
-              Add and track team tasks and deadlines, and move them between To
-              do, In progress and Done.
-            </p>
-            <p class="tech">Angular · TypeScript · HTML · CSS</p>
-            <a
-              href="https://github.com/fahad-alyabsi/nova-crm"
-              target="_blank"
-              rel="noopener"
-              >View code</a
-            >
-            <a
-              href="https://fahad-alyabsi.github.io/nova-crm/"
-              target="_blank"
-              rel="noopener"
-              >Live demo</a
-            >
-          </div>
-        </article>
-      </section>
-      <section id="certificates">
-        <h2>Certificates</h2>
-
-        <article>
-          <img src="images/angular-cert.png" alt="Angular certificate" />
-          <div class="info">
-            <p class="label">Udemy</p>
-            <h3>Angular - The Complete Guide</h3>
-            <a
-              href="https://www.udemy.com/certificate/UC-9ab6dfde-9632-4a57-859a-36ada791c427"
-              target="_blank"
-              rel="noopener"
-              >View certificate</a
-            >
-          </div>
-        </article>
-
-        <article>
-          <img
-            src="images/ibm-cert.png"
-            alt="IBM Front-End Developer certificate"
-          />
-          <div class="info">
-            <p class="label">Coursera · 11 courses</p>
-            <h3>IBM Front-End Developer</h3>
-            <a
-              href="https://www.coursera.org/account/accomplishments/professional-cert/certificate/3INXLCJWQDW8"
-              target="_blank"
-              rel="noopener"
-              >View certificate</a
-            >
-          </div>
-        </article>
-
-        <article>
-          <img
-            src="images/csm-cert.png"
-            alt="Certified ScrumMaster certificate"
-          />
-          <div class="info">
-            <p class="label">Scrum Alliance</p>
-            <h3>Certified ScrumMaster (CSM)</h3>
-            <a
-              href="https://www.scrumalliance.org/members/1859253"
-              target="_blank"
-              rel="noopener"
-              >View profile</a
-            >
-          </div>
-        </article>
+      <section id="projects" class="wrap">
+        <p class="eyebrow">Projects</p>
+        <h2>Things I've built</h2>
+        <div class="grid">
+          <article class="card feature reveal">
+            <img src="images/nova.png" alt="Nova CRM screenshot" />
+            <div class="body">
+              <span class="tag">Angular · Team tool</span>
+              <h3>Nova CRM</h3>
+              <p>
+                Task management for you and your team: add tasks, track team
+                tasks and upcoming deadlines, and move them between To do, In
+                progress and Done.
+              </p>
+              <div class="stack">
+                <span>Angular</span><span>TypeScript</span><span>HTML</span
+                ><span>CSS</span>
+              </div>
+              <div class="links2">
+                <a
+                  href="https://fahad-alyabsi.github.io/nova-crm/"
+                  target="_blank"
+                  rel="noopener"
+                  >Live demo</a
+                >
+                <a
+                  href="https://github.com/fahad-alyabsi/nova-crm"
+                  target="_blank"
+                  rel="noopener"
+                  >Code</a
+                >
+              </div>
+            </div>
+          </article>
+          <article class="card reveal">
+            <img
+              src="images/medical.png"
+              alt="Medical Appointment Booking screenshot"
+            />
+            <div class="body">
+              <span class="tag">React · Learning project</span>
+              <h3>Medical Appointment Booking</h3>
+              <p>
+                Search and filter doctors, book or cancel appointments, and
+                manage patient profiles and reviews.
+              </p>
+              <div class="stack">
+                <span>React</span><span>Vite</span><span>React Router</span
+                ><span>CSS</span>
+              </div>
+              <div class="links2">
+                <a
+                  href="https://fahad-alyabsi.github.io/med_appt/"
+                  target="_blank"
+                  rel="noopener"
+                  >Live demo</a
+                >
+                <a
+                  href="https://github.com/fahad-alyabsi/med_appt"
+                  target="_blank"
+                  rel="noopener"
+                  >Code</a
+                >
+              </div>
+            </div>
+          </article>
+          <article class="card reveal">
+            <img src="images/nursery.png" alt="Paradise Nursery screenshot" />
+            <div class="body">
+              <span class="tag">React · Learning project</span>
+              <h3>Paradise Nursery</h3>
+              <p>
+                A plant shop with 18 houseplants, three categories and a cart
+                with automatic totals.
+              </p>
+              <div class="stack">
+                <span>React</span><span>Redux Toolkit</span
+                ><span>React Router</span><span>Vite</span>
+              </div>
+              <div class="links2">
+                <a
+                  href="https://fahad-alyabsi.github.io/paradise-nursery/"
+                  target="_blank"
+                  rel="noopener"
+                  >Live demo</a
+                >
+                <a
+                  href="https://github.com/fahad-alyabsi/paradise-nursery"
+                  target="_blank"
+                  rel="noopener"
+                  >Code</a
+                >
+              </div>
+            </div>
+          </article>
+        </div>
       </section>
 
-      <div class="section-plum">
-        <section id="contact-me">
-          <h2>Contact me</h2>
-          <p>
-            I'm always interested in hearing about new opportunities and great
-            work places.
-          </p>
-          <a href="mailto:fahad.yabsi@gmail.com" class="button">Email me</a>
-          <a href="tel:+966562639133" class="button">Call me</a>
-        </section>
-      </div>
+      <section id="certificates" class="wrap">
+        <p class="eyebrow">Certificates</p>
+        <h2>Learning and credentials</h2>
+        <div class="certs">
+          <a
+            class="cert reveal"
+            href="https://www.udemy.com/certificate/UC-9ab6dfde-9632-4a57-859a-36ada791c427"
+            target="_blank"
+            rel="noopener"
+          >
+            <i class="fa-solid fa-certificate" aria-hidden="true"></i>
+            <div>
+              <strong>Angular - The Complete Guide</strong><small>Udemy</small>
+            </div>
+          </a>
+          <a
+            class="cert reveal"
+            href="https://www.coursera.org/account/accomplishments/professional-cert/certificate/3INXLCJWQDW8"
+            target="_blank"
+            rel="noopener"
+          >
+            <i class="fa-solid fa-certificate" aria-hidden="true"></i>
+            <div>
+              <strong>IBM Front-End Developer</strong
+              ><small>Coursera · 11 courses</small>
+            </div>
+          </a>
+          <a
+            class="cert reveal"
+            href="https://www.scrumalliance.org/members/1859253"
+            target="_blank"
+            rel="noopener"
+          >
+            <i class="fa-solid fa-certificate" aria-hidden="true"></i>
+            <div>
+              <strong>Certified ScrumMaster (CSM)</strong
+              ><small>Scrum Alliance</small>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <section id="contact" class="wrap">
+        <p class="eyebrow">Contact</p>
+        <h2>Let's talk about your next product.</h2>
+        <p class="lead" style="margin: 0 auto">
+          I'm open to new front-end opportunities and interesting projects.
+        </p>
+        <div class="cta">
+          <a class="btn" href="mailto:fahad.yabsi@gmail.com"
+            ><i class="fa-solid fa-envelope" aria-hidden="true"></i> Email me</a
+          >
+          <a
+            class="btn ghost"
+            href="https://www.linkedin.com/in/fahad-alyabsi/"
+            target="_blank"
+            rel="noopener"
+            ><i class="fa-brands fa-linkedin" aria-hidden="true"></i>
+            LinkedIn</a
+          >
+          <a
+            class="btn ghost"
+            href="https://github.com/fahad-alyabsi"
+            target="_blank"
+            rel="noopener"
+            ><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a
+          >
+        </div>
+      </section>
     </main>
 
-    <footer>
-      <h2>Fahad Alyabsi · Front-End Developer</h2>
-      <div class="social">
-        <a
-          href="https://www.linkedin.com/in/fahad-alyabsi/"
-          target="_blank"
-          rel="noopener"
-          aria-label="LinkedIn"
-        >
-          <span class="fa-brands fa-linkedin" aria-hidden="true"></span>
-        </a>
-        <a
-          href="https://github.com/fahad-alyabsi"
-          target="_blank"
-          rel="noopener"
-          aria-label="GitHub"
-        >
-          <span class="fa-brands fa-square-github" aria-hidden="true"></span>
-        </a>
-        <a href="tel:+966562639133" aria-label="Call me">
-          <span class="fa-solid fa-phone" aria-hidden="true"></span>
-        </a>
-        <a href="mailto:fahad.yabsi@gmail.com" aria-label="Email">
-          <span class="fa-solid fa-envelope" aria-hidden="true"></span>
-        </a>
-      </div>
-      <p>© 2026 Fahad Alyabsi. All rights reserved.</p>
-    </footer>
-    <a href="#" class="to-top" aria-label="Back to top">
-      <span class="fa-solid fa-arrow-up" aria-hidden="true"></span>
-    </a>
-
+    <footer>© 2026 Fahad Alyabsi. All rights reserved.</footer>
     <div class="dots" aria-label="Page sections">
-      <a href="#about"><span>About</span></a>
+      <a href="#hero"><span>Home</span></a>
       <a href="#experience"><span>Experience</span></a>
       <a href="#projects"><span>Projects</span></a>
       <a href="#certificates"><span>Certificates</span></a>
-      <a href="#contact-me"><span>Contact</span></a>
+      <a href="#contact"><span>Contact</span></a>
     </div>
-
+    <a href="#hero" class="to-top" aria-label="Back to top"
+      ><i class="fa-solid fa-arrow-up" aria-hidden="true"></i
+    ></a>
     <script>
+      const root = document.documentElement;
+      try {
+        const t = localStorage.getItem("theme");
+        if (t) root.dataset.theme = t;
+      } catch (e) {}
+      document.getElementById("theme").addEventListener("click", () => {
+        const dark = root.dataset.theme
+          ? root.dataset.theme === "dark"
+          : matchMedia("(prefers-color-scheme:dark)").matches;
+        root.dataset.theme = dark ? "light" : "dark";
+        try {
+          localStorage.setItem("theme", root.dataset.theme);
+        } catch (e) {}
+      });
+      const io = new IntersectionObserver(
+        (es) =>
+          es.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add("in");
+              io.unobserve(e.target);
+            }
+          }),
+        { threshold: 0.15 },
+      );
+      document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+      const links = [...document.querySelectorAll(".links a")];
+      const spy = new IntersectionObserver(
+        (es) =>
+          es.forEach((e) => {
+            if (e.isIntersecting)
+              links.forEach((a) =>
+                a.classList.toggle(
+                  "on",
+                  a.getAttribute("href") === "#" + e.target.id,
+                ),
+              );
+          }),
+        { rootMargin: "-45% 0px -50% 0px" },
+      );
+      links.forEach((a) =>
+        spy.observe(document.querySelector(a.getAttribute("href"))),
+      );
       const dots = [...document.querySelectorAll(".dots a")];
-      const sections = dots.map((d) =>
+      const secs = dots.map((d) =>
         document.querySelector(d.getAttribute("href")),
       );
-
       const updateDots = () => {
-        let current = 0;
-        sections.forEach((s, i) => {
-          if (s.getBoundingClientRect().top <= window.innerHeight * 0.4)
-            current = i;
+        let cur = 0;
+        secs.forEach((s, i) => {
+          if (s.getBoundingClientRect().top <= innerHeight * 0.4) cur = i;
         });
-        if (
-          window.innerHeight + window.scrollY >=
-          document.body.scrollHeight - 2
-        ) {
-          current = sections.length - 1;
-        }
-        dots.forEach((d, i) => d.classList.toggle("active", i === current));
+        if (innerHeight + scrollY >= document.body.scrollHeight - 2)
+          cur = secs.length - 1;
+        dots.forEach((d, i) => d.classList.toggle("active", i === cur));
       };
-
-      window.addEventListener("scroll", updateDots, { passive: true });
-      window.addEventListener("resize", updateDots);
+      addEventListener("scroll", updateDots, { passive: true });
+      addEventListener("resize", updateDots);
       updateDots();
-    </script>
-
-    <script>
       const toTop = document.querySelector(".to-top");
-      const toggle = () => toTop.classList.toggle("show", window.scrollY > 400);
-      window.addEventListener("scroll", toggle, { passive: true });
-      toggle();
+      const toggleTop = () => toTop.classList.toggle("show", scrollY > 400);
+      addEventListener("scroll", toggleTop, { passive: true });
+      toggleTop();
     </script>
   </body>
 </html>
