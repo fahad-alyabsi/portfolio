@@ -438,3 +438,20 @@ footer .social a:hover {
 @media (max-width: 900px) {
   .dots { display: none; }
 }
+
+#experience {
+  max-width: 45rem;
+  margin: 0 auto;
+  padding: 3rem 1.25rem;
+}
+
+.job {
+  margin-top: 2rem;
+  padding-left: 1.25rem;
+  border-left: 2px solid var(--aqua);
+}
+
+.job h3 { margin: 0; color: var(--aqua); }
+.job .label { margin: 0.25rem 0 0.75rem; font: 0.8rem var(--mono); }
+.job ul { margin: 0; padding-left: 1.1rem; }
+.job li { margin-bottom: 0.4rem; }
